@@ -1,0 +1,39 @@
+name: Build Leviathan iOS
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build iOS Simulator app
+        run: |
+          xcodebuild \
+            -project Leviathan.xcodeproj \
+            -scheme Leviathan \
+            -sdk iphonesimulator \
+            -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package app
+        run: |
+          cd build/Build/Products/Release-iphonesimulator
+          zip -r Leviathan-iOS-Simulator.zip Leviathan.app
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Leviathan-iOS
+          path: build/Build/Products/Release-iphonesimulator/Leviathan-iOS-Simulator.zip
