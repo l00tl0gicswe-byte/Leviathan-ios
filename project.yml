@@ -12,6 +12,7 @@ targets:
       - path: Sources/Leviathan
     settings:
        base:
+         GENERATE_INFOPLIST_FILE: YES
          PRODUCT_BUNDLE_IDENTIFIER: com.lootlogic.leviathan
          PRODUCT_NAME: Leviathan
          SWIFT_VERSION: "5.0"
