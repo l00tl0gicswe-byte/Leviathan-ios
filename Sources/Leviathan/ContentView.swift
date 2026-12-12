@@ -1,5 +1,5 @@
 import SwiftUI
-import Webkit
+import WebKit
 
 struct ContentView: View {
     @state private var address = "https://www.google.com"
